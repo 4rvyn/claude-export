@@ -83,6 +83,20 @@ check all this yourself.
 
 </details>
 
+## Linux
+
+Same tool, bash port (`export-claude-session.sh`). Needs bash, [`uv`](https://docs.astral.sh/uv/) (`uvx`) and Claude Code.
+
+```bash
+git clone https://github.com/4rvyn/claude-export.git
+cd claude-export
+./install.sh            # skill -> ~/.claude/skills/claude-export, symlink ~/.local/bin/claude-export; --check verifies
+claude-export 472b8bb8 --out ~/backups --depth agent    # also --list; -Out/-Depth/-List spellings work too
+```
+
+Default output is `~/Desktop/Claude-Exports/<date>_<id>`. Scratch files are read from `/tmp/claude-<uid>/*/<id>/scratchpad`.
+Smoke tests: `tests/run-tests.sh`. Uninstall: `rm -r ~/.claude/skills/claude-export ~/.local/bin/claude-export`.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
